@@ -13,20 +13,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          bun-version: latest
+          node-version: 22
 
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: npm ci
 
-      - name: Build website
-        run: bun run build
+      - name: Build application
+        run: npm run build
 
-      - name: Upload website files
+      - name: List generated files
+        run: |
+          echo "Arquivos gerados:"
+          find .output -maxdepth 3 -type f | head -100
+
+      - name: Upload build
         uses: actions/upload-artifact@v4
         with:
           name: site-atualizado
-          path: dist/
+          path: .output/
           if-no-files-found: error
