@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- CI uses Bun with the frozen `bun.lock` and validates both client and server output before uploading `.output/` or `dist/`; the build output location differs between GitHub and Lovable.

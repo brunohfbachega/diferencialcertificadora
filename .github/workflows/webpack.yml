@@ -28,15 +28,24 @@ jobs:
         run: bun run build
 
       - name: List generated files
+        id: output
         run: |
           echo "Arquivos gerados:"
-          test -d dist/client
-          test -d dist/server
-          du -sh dist/client dist/server
+          if [ -d .output/public ] && [ -d .output/server ]; then
+            echo "directory=.output" >> "$GITHUB_OUTPUT"
+            du -sh .output/public .output/server
+          elif [ -d dist/client ] && [ -d dist/server ]; then
+            echo "directory=dist" >> "$GITHUB_OUTPUT"
+            du -sh dist/client dist/server
+          else
+            echo "Erro: arquivos do site não foram gerados." >&2
+            exit 1
+          fi
 
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
           name: site-atualizado
-          path: dist/
+          path: ${{ steps.output.outputs.directory }}/
+          include-hidden-files: true
           if-no-files-found: error
