@@ -9,19 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SobreRouteImport } from './routes/sobre'
-import { Route as ParceriaContabilRouteImport } from './routes/parceria-contabil'
-import { Route as CertificadosRouteImport } from './routes/certificados'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CertificadosRouteImport } from './routes/certificados'
+import { Route as ParceriaContabilRouteImport } from './routes/parceria-contabil'
+import { Route as SobreRouteImport } from './routes/sobre'
 
-const SobreRoute = SobreRouteImport.update({
-  id: '/sobre',
-  path: '/sobre',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParceriaContabilRoute = ParceriaContabilRouteImport.update({
-  id: '/parceria-contabil',
-  path: '/parceria-contabil',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CertificadosRoute = CertificadosRouteImport.update({
@@ -29,9 +24,14 @@ const CertificadosRoute = CertificadosRouteImport.update({
   path: '/certificados',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ParceriaContabilRoute = ParceriaContabilRouteImport.update({
+  id: '/parceria-contabil',
+  path: '/parceria-contabil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -71,18 +71,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sobre': {
-      id: '/sobre'
-      path: '/sobre'
-      fullPath: '/sobre'
-      preLoaderRoute: typeof SobreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parceria-contabil': {
-      id: '/parceria-contabil'
-      path: '/parceria-contabil'
-      fullPath: '/parceria-contabil'
-      preLoaderRoute: typeof ParceriaContabilRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/certificados': {
@@ -92,11 +85,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CertificadosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/parceria-contabil': {
+      id: '/parceria-contabil'
+      path: '/parceria-contabil'
+      fullPath: '/parceria-contabil'
+      preLoaderRoute: typeof ParceriaContabilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

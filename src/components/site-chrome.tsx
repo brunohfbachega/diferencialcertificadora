@@ -137,8 +137,8 @@ export function Footer() {
               </span>
               <div className="min-w-0">
                 <p className="text-xs uppercase tracking-wider text-muted-foreground">Localização</p>
-                <p className="font-semibold">Av. Santos Dumont, 799 - Santo Antônio</p>
-                <p className="text-sm text-muted-foreground">Joinville - SC, 89218-100</p>
+                <p className="font-semibold">Rod. Rodolfo Jahn, 326 - Sl 4 - Vila Nova</p>
+                <p className="text-sm text-muted-foreground">Joinville - SC, 89237-680</p>
                 <p className="text-xs text-muted-foreground">Atendimento em todo o Brasil</p>
               </div>
             </li>
