@@ -13,7 +13,6 @@ import {
   ArrowRight,
   ArrowLeft,
   Phone,
-  
   Building2,
   User,
   Video,
@@ -34,17 +33,35 @@ import {
   History,
 } from "lucide-react";
 
-import { WhatsAppIcon, Header, Footer, FloatingWhatsApp, WHATSAPP, logoUrl } from "@/components/site-chrome";
-
+import {
+  WhatsAppIcon,
+  Header,
+  Footer,
+  FloatingWhatsApp,
+  WHATSAPP,
+  logoUrl,
+} from "@/components/site-chrome";
 
 /* Badge Google (usado nos cards de depoimento) */
 function GoogleBadge({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true" className={className}>
-      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
-      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.4 6.3 14.7z" />
-      <path fill="#4CAF50" d="M24 44c5.4 0 10.3-2.1 14-5.5l-6.5-5.3C29.5 34.6 26.9 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.5 16.2 44 24 44z" />
-      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.4-2.4 4.4-4.5 5.7l6.5 5.3C41.9 35.4 44 30 44 24c0-1.3-.1-2.4-.4-3.5z" />
+      <path
+        fill="#FFC107"
+        d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"
+      />
+      <path
+        fill="#FF3D00"
+        d="M6.3 14.7l6.6 4.8C14.6 15.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"
+      />
+      <path
+        fill="#4CAF50"
+        d="M24 44c5.4 0 10.3-2.1 14-5.5l-6.5-5.3C29.5 34.6 26.9 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.5 16.2 44 24 44z"
+      />
+      <path
+        fill="#1976D2"
+        d="M43.6 20.5H42V20H24v8h11.3c-.8 2.4-2.4 4.4-4.5 5.7l6.5 5.3C41.9 35.4 44 30 44 24c0-1.3-.1-2.4-.4-3.5z"
+      />
     </svg>
   );
 }
@@ -63,7 +80,10 @@ const certificadoNuvemSympassUrl = certificadoNuvemSympassAsset.url;
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Diferencial Certificado Digital — Emissão rápida, segura e sem burocracia | Parceria Contábil" },
+      {
+        title:
+          "Diferencial Certificado Digital — Emissão rápida, segura e sem burocracia | Parceria Contábil",
+      },
       {
         name: "description",
         content:
@@ -72,19 +92,21 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Diferencial Certificado Digital — Parceria Contábil" },
       {
         property: "og:description",
-        content: "Certificados A1 e A3 com emissão rápida, segura e atendimento humanizado. Programa de parceria para contabilidades com comissão por indicação.",
+        content:
+          "Certificados A1 e A3 com emissão rápida, segura e atendimento humanizado. Programa de parceria para contabilidades com comissão por indicação.",
       },
       { property: "og:url", content: "/" },
     ],
     links: [
       { rel: "canonical", href: "/" },
-      { rel: "preload", as: "image", href: escritorioMobileUrl, fetchpriority: "high" } as unknown as { rel: string; href: string },
+      { rel: "preload", as: "image", href: heroPhoneUrl, fetchPriority: "high" } as unknown as {
+        rel: string;
+        href: string;
+      },
     ],
   }),
   component: Landing,
 });
-
-
 
 function Landing() {
   return (
@@ -107,7 +129,6 @@ function Landing() {
     </main>
   );
 }
-
 
 /* ===================== ATRAÇÃO ===================== */
 function Atracao() {
@@ -135,13 +156,11 @@ function Atracao() {
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
             Emissão de Certificados <strong className="text-foreground">A1 e A3</strong> com
-            atendimento personalizado, suporte humano e total segurança jurídica para sua empresa
-            ou CPF.
+            atendimento personalizado, suporte humano e total segurança jurídica para sua empresa ou
+            CPF.
           </p>
 
-          <p className="mt-8 text-sm font-semibold text-muted-foreground">
-            Você é:
-          </p>
+          <p className="mt-8 text-sm font-semibold text-muted-foreground">Você é:</p>
           <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-start">
             <a
               href="#emissao"
@@ -173,7 +192,10 @@ function Atracao() {
               <Users className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-2xl font-extrabold tracking-tight" style={{ color: "var(--primary)" }}>
+              <p
+                className="text-2xl font-extrabold tracking-tight"
+                style={{ color: "var(--primary)" }}
+              >
                 +5.000
               </p>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -370,7 +392,10 @@ function Diferenciais() {
           { icon: <ShieldCheck className="h-4 w-4" />, label: "ICP-Brasil" },
           { icon: <Lock className="h-4 w-4" />, label: "SSL Secure" },
           { icon: <FileSignature className="h-4 w-4" />, label: "Assinatura válida juridicamente" },
-          { icon: <CheckCircle2 className="h-4 w-4" />, label: "Autoridade de Registro Autorizada" },
+          {
+            icon: <CheckCircle2 className="h-4 w-4" />,
+            label: "Autoridade de Registro Autorizada",
+          },
         ].map((s) => (
           <span
             key={s.label}
@@ -412,7 +437,10 @@ function CertificadoNuvem() {
 
   const features = [
     { icon: <Fingerprint className="h-4 w-4" />, text: "Autenticação por biometria do celular" },
-    { icon: <BellRing className="h-4 w-4" />, text: "Notificação push para autorizar cada assinatura" },
+    {
+      icon: <BellRing className="h-4 w-4" />,
+      text: "Notificação push para autorizar cada assinatura",
+    },
     { icon: <FileSignature className="h-4 w-4" />, text: "Assinatura de documentos direto no app" },
     { icon: <History className="h-4 w-4" />, text: "Histórico completo de uso e acessos" },
     { icon: <Lock className="h-4 w-4" />, text: "Proteção com senha e segundo fator" },
@@ -498,7 +526,6 @@ function CertificadoNuvem() {
               </li>
             ))}
           </ul>
-
         </div>
 
         {/* Mockup */}
@@ -604,9 +631,7 @@ function PilaresInterativos({ pilares }: { pilares: Pilar[] }) {
               {/* Expanded content */}
               <div
                 className={`relative flex h-full flex-col justify-end p-8 transition-all duration-700 ${
-                  isActive
-                    ? "opacity-100 translate-y-0 delay-300"
-                    : "opacity-0 translate-y-4"
+                  isActive ? "opacity-100 translate-y-0 delay-300" : "opacity-0 translate-y-4"
                 }`}
               >
                 <div className="mb-4 flex items-center gap-3">
@@ -617,9 +642,7 @@ function PilaresInterativos({ pilares }: { pilares: Pilar[] }) {
                     0{i + 1} / 0{pilares.length}
                   </div>
                 </div>
-                <h3 className="text-3xl font-extrabold text-white drop-shadow-sm">
-                  {p.title}
-                </h3>
+                <h3 className="text-3xl font-extrabold text-white drop-shadow-sm">{p.title}</h3>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/95 sm:text-[15px]">
                   {p.text}
                 </p>
@@ -717,7 +740,8 @@ function QuemSomos() {
           {/* Texto */}
           <div>
             <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">
-              Conheça a Diferencial<br />
+              Conheça a Diferencial
+              <br />
               <span
                 className="bg-clip-text text-transparent"
                 style={{ backgroundImage: "var(--gradient-brand)" }}
@@ -784,7 +808,12 @@ function QuemSomos() {
             <ArrowRight className="h-4 w-4" />
           </a>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-            {["ICP-Brasil", "Atendimento humano", "Presencial ou online", "Suporte especializado"].map((t) => (
+            {[
+              "ICP-Brasil",
+              "Atendimento humano",
+              "Presencial ou online",
+              "Suporte especializado",
+            ].map((t) => (
               <span key={t} className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
                 {t}
@@ -830,12 +859,10 @@ function ParceriaContabil() {
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">
             Para Contabilidades
           </p>
-          <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">
-            Parceria Contábil
-          </h2>
+          <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">Parceria Contábil</h2>
           <p className="mt-4 text-base text-muted-foreground">
-            Se você é contador ou gestor de uma escritória contábil, seja nosso parceiro. Indique
-            os certificados digitais A1 e A3 da Diferencial para seus clientes e ofereça mais
+            Se você é contador ou gestor de uma escritória contábil, seja nosso parceiro. Indique os
+            certificados digitais A1 e A3 da Diferencial para seus clientes e ofereça mais
             praticidade e segurança ao rotineiro fiscal e trabalhista deles.
           </p>
           <p className="mt-4 text-base text-muted-foreground">
@@ -883,12 +910,16 @@ function ParceriaContabil() {
             </div>
           ))}
 
-          <div className="rounded-2xl border border-border p-5" style={{ background: "var(--gradient-soft)" }}>
+          <div
+            className="rounded-2xl border border-border p-5"
+            style={{ background: "var(--gradient-soft)" }}
+          >
             <p className="text-sm font-semibold text-foreground">
               Quer saber mais sobre a parceria?
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Envie uma mensagem e nosso consultor explica as condições comerciais em poucos minutos.
+              Envie uma mensagem e nosso consultor explica as condições comerciais em poucos
+              minutos.
             </p>
             <a
               href={WHATSAPP}
@@ -904,7 +935,10 @@ function ParceriaContabil() {
       </div>
 
       {/* CTA em destaque abaixo do bloco principal */}
-      <div className="mt-8 overflow-hidden rounded-[2rem] border border-border p-8 text-center shadow-[var(--shadow-soft)]" style={{ background: "var(--gradient-brand)" }}>
+      <div
+        className="mt-8 overflow-hidden rounded-[2rem] border border-border p-8 text-center shadow-[var(--shadow-soft)]"
+        style={{ background: "var(--gradient-brand)" }}
+      >
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">
           Programa de Parceria Contábil
         </p>
@@ -912,7 +946,8 @@ function ParceriaContabil() {
           Indique certificados digitais e crie uma nova fonte de receita para sua contabilidade
         </h3>
         <p className="mx-auto mt-3 max-w-xl text-sm text-white/85">
-          Mais de 5 anos no mercado, atendimento em todo o Brasil e suporte técnico humano para seus clientes.
+          Mais de 5 anos no mercado, atendimento em todo o Brasil e suporte técnico humano para seus
+          clientes.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
@@ -1110,7 +1145,6 @@ function Depoimentos() {
     return () => window.clearInterval(id);
   }, []);
 
-
   return (
     <section id="depoimentos" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -1122,7 +1156,8 @@ function Depoimentos() {
             O que dizem sobre a Diferencial
           </h2>
           <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
-            Veja o que nossos clientes compartilharam sobre a experiência de emitir o certificado digital com o nosso time.
+            Veja o que nossos clientes compartilharam sobre a experiência de emitir o certificado
+            digital com o nosso time.
           </p>
 
           <div
@@ -1221,7 +1256,10 @@ function ProductCard({
         <ul className="mt-5 space-y-2.5">
           {features.map((f) => (
             <li key={f} className="flex items-start gap-2 text-sm text-foreground/90">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--primary)" }} />
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0"
+                style={{ color: "var(--primary)" }}
+              />
               {f}
             </li>
           ))}
@@ -1314,4 +1352,3 @@ function Conversao() {
     </section>
   );
 }
-

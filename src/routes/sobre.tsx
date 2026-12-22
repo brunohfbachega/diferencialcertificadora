@@ -23,7 +23,11 @@ export const Route = createFileRoute("/sobre")({
           "Conheça a Diferencial Certificado Digital: 7 anos de mercado, +5.000 clientes atendidos, atendimento humanizado e conformidade total com a ICP-Brasil.",
       },
       { property: "og:title", content: "Sobre a Diferencial Certificado Digital" },
-      { property: "og:description", content: "Quem somos, nossa missão, visão e valores. +5.000 clientes atendidos em todo o Brasil." },
+      {
+        property: "og:description",
+        content:
+          "Quem somos, nossa missão, visão e valores. +5.000 clientes atendidos em todo o Brasil.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: escritorioAsset.url },
@@ -53,14 +57,14 @@ function SobrePage() {
               </span>
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Somos uma Autoridade de Registro autorizada, com sede em Joinville/SC e atendimento
-              em todo o Brasil. Há 7 anos entregamos certificados digitais com atendimento
-              humano, segurança e agilidade.
+              Somos uma Autoridade de Registro autorizada, com sede em Joinville/SC e atendimento em
+              todo o Brasil. Há 7 anos entregamos certificados digitais com atendimento humano,
+              segurança e agilidade.
             </p>
             <p className="mt-3 text-muted-foreground">
               Já emitimos mais de 5.000 certificados para pessoas físicas, empresas e escritórios
-              contábeis. Nossa missão é descomplicar a certificação digital com um time real do
-              seu lado, do primeiro contato ao suporte pós-emissão.
+              contábeis. Nossa missão é descomplicar a certificação digital com um time real do seu
+              lado, do primeiro contato ao suporte pós-emissão.
             </p>
           </div>
           <div className="relative">
@@ -83,17 +87,28 @@ function SobrePage() {
             { icon: <Users className="h-5 w-5" />, value: "+5.000", label: "clientes atendidos" },
             { icon: <Award className="h-5 w-5" />, value: "7 anos", label: "no mercado" },
             { icon: <MapPin className="h-5 w-5" />, value: "Brasil", label: "atuação nacional" },
-            { icon: <ShieldCheck className="h-5 w-5" />, value: "ICP-Brasil", label: "totalmente autorizada" },
+            {
+              icon: <ShieldCheck className="h-5 w-5" />,
+              value: "ICP-Brasil",
+              label: "totalmente autorizada",
+            },
           ].map((s) => (
-            <div key={s.label} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+            <div
+              key={s.label}
+              className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
+            >
               <div
                 className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl text-primary-foreground"
                 style={{ background: "var(--gradient-brand)" }}
               >
                 {s.icon}
               </div>
-              <p className="text-2xl font-extrabold" style={{ color: "var(--primary)" }}>{s.value}</p>
-              <p className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{s.label}</p>
+              <p className="text-2xl font-extrabold" style={{ color: "var(--primary)" }}>
+                {s.value}
+              </p>
+              <p className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
+                {s.label}
+              </p>
             </div>
           ))}
         </div>
@@ -127,7 +142,10 @@ function SobrePage() {
               text: "Ética, transparência, respeito, agilidade, foco no cliente e compromisso com a segurança da informação.",
             },
           ].map((p) => (
-            <div key={p.title} className="rounded-3xl border border-border bg-card p-8 shadow-[var(--shadow-soft)]">
+            <div
+              key={p.title}
+              className="rounded-3xl border border-border bg-card p-8 shadow-[var(--shadow-soft)]"
+            >
               <div
                 className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl text-primary-foreground"
                 style={{ background: "var(--gradient-brand)" }}

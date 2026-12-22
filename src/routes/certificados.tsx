@@ -23,7 +23,10 @@ export const Route = createFileRoute("/certificados")({
           "Conheça os modelos de Certificado Digital emitidos pela Diferencial: A1, A3 (token/cartão) e em Nuvem (Sympass), para e-CPF e e-CNPJ, com validade de 12 a 36 meses.",
       },
       { property: "og:title", content: "Modelos de Certificado Digital | Diferencial" },
-      { property: "og:description", content: "A1, A3 e em Nuvem — e-CPF e e-CNPJ, com validade de 12 a 36 meses." },
+      {
+        property: "og:description",
+        content: "A1, A3 e em Nuvem — e-CPF e e-CNPJ, com validade de 12 a 36 meses.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -46,7 +49,8 @@ const MODELOS: Modelo[] = [
   {
     tag: "Mais vendido",
     title: "Certificado A1",
-    subtitle: "Arquivo digital instalado direto no computador. Prático para quem emite muitas notas fiscais.",
+    subtitle:
+      "Arquivo digital instalado direto no computador. Prático para quem emite muitas notas fiscais.",
     validade: "12 meses",
     midia: "Arquivo (.pfx)",
     icon: <FileText className="h-6 w-6" />,
@@ -108,8 +112,8 @@ function CertificadosPage() {
             para você ou sua empresa.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            Emitimos e-CPF e e-CNPJ nos modelos A1, A3 e em Nuvem — com atendimento humano,
-            emissão rápida e total conformidade com a ICP-Brasil.
+            Emitimos e-CPF e e-CNPJ nos modelos A1, A3 e em Nuvem — com atendimento humano, emissão
+            rápida e total conformidade com a ICP-Brasil.
           </p>
         </div>
       </section>
@@ -131,7 +135,10 @@ function CertificadosPage() {
               text: "Para MEI, ME, empresas e escritórios contábeis que emitem NF-e, NFS-e, SPED, e-Social e assinam contratos digitais.",
             },
           ].map((p) => (
-            <div key={p.tag} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+            <div
+              key={p.tag}
+              className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
+            >
               <div className="flex items-center gap-3">
                 <span
                   className="flex h-10 w-10 items-center justify-center rounded-xl text-primary-foreground"
@@ -220,7 +227,10 @@ function CertificadosPage() {
               <ul className="mt-6 space-y-2.5">
                 {m.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm text-foreground/90">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--primary)" }} />
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      style={{ color: "var(--primary)" }}
+                    />
                     {f}
                   </li>
                 ))}
@@ -262,7 +272,10 @@ function CertificadosPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {["Sem dispositivo físico", "Biometria", "ICP-Brasil", "e-CAC / Receita"].map((t) => (
-                <span key={t} className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold text-primary">
+                <span
+                  key={t}
+                  className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold text-primary"
+                >
                   {t}
                 </span>
               ))}
@@ -289,8 +302,8 @@ function CertificadosPage() {
             Ainda em dúvida qual é o ideal para você?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-white/85">
-            Fale com um especialista da Diferencial. Em minutos você tem uma recomendação
-            sob medida para o seu perfil.
+            Fale com um especialista da Diferencial. Em minutos você tem uma recomendação sob medida
+            para o seu perfil.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a

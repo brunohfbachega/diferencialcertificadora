@@ -23,7 +23,11 @@ export const Route = createFileRoute("/parceria-contabil")({
           "Programa exclusivo para contadores: indique certificados digitais e ganhe comissão por emissão. Atendimento prioritário, painel de acompanhamento e suporte dedicado.",
       },
       { property: "og:title", content: "Parceria Contábil | Diferencial" },
-      { property: "og:description", content: "Contador, seja parceiro da Diferencial e gere nova receita com comissão por indicação." },
+      {
+        property: "og:description",
+        content:
+          "Contador, seja parceiro da Diferencial e gere nova receita com comissão por indicação.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -51,8 +55,8 @@ function ParceriaPage() {
             com seus clientes.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            Indique certificados digitais para os clientes do seu escritório, receba comissão
-            por emissão e conte com um time exclusivo para atender cada solicitação.
+            Indique certificados digitais para os clientes do seu escritório, receba comissão por
+            emissão e conte com um time exclusivo para atender cada solicitação.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -80,11 +84,26 @@ function ParceriaPage() {
       <section className="mx-auto max-w-6xl px-6 pb-8">
         <div className="grid gap-4 sm:grid-cols-3">
           {[
-            { icon: <Percent className="h-5 w-5" />, value: "Comissão", label: "por cada emissão indicada" },
-            { icon: <Zap className="h-5 w-5" />, value: "Emissão em minutos", label: "sem burocracia para o seu cliente" },
-            { icon: <Headphones className="h-5 w-5" />, value: "Atendimento dedicado", label: "canal exclusivo para contadores" },
+            {
+              icon: <Percent className="h-5 w-5" />,
+              value: "Comissão",
+              label: "por cada emissão indicada",
+            },
+            {
+              icon: <Zap className="h-5 w-5" />,
+              value: "Emissão em minutos",
+              label: "sem burocracia para o seu cliente",
+            },
+            {
+              icon: <Headphones className="h-5 w-5" />,
+              value: "Atendimento dedicado",
+              label: "canal exclusivo para contadores",
+            },
           ].map((k) => (
-            <div key={k.label} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+            <div
+              key={k.label}
+              className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
+            >
               <div
                 className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl text-primary-foreground"
                 style={{ background: "var(--gradient-brand)" }}
@@ -110,14 +129,41 @@ function ParceriaPage() {
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { icon: <TrendingUp className="h-5 w-5" />, title: "Nova fonte de receita", text: "Ganhe comissão a cada certificado emitido através da sua indicação." },
-            { icon: <Clock className="h-5 w-5" />, title: "Agilidade para seu cliente", text: "Emissão rápida por videoconferência, sem que seu cliente precise se deslocar." },
-            { icon: <Users className="h-5 w-5" />, title: "Atendimento prioritário", text: "Canal exclusivo com resposta rápida — sem enfrentar filas de atendimento comum." },
-            { icon: <HeartHandshake className="h-5 w-5" />, title: "Relacionamento humano", text: "Consultor dedicado ao seu escritório e acompanhamento de ponta a ponta." },
-            { icon: <ShieldCheck className="h-5 w-5" />, title: "Segurança ICP-Brasil", text: "Emissões 100% dentro dos padrões oficiais, com validade jurídica garantida." },
-            { icon: <Handshake className="h-5 w-5" />, title: "Sem burocracia para começar", text: "Cadastro simples e rápido. Em pouco tempo você já está indicando." },
+            {
+              icon: <TrendingUp className="h-5 w-5" />,
+              title: "Nova fonte de receita",
+              text: "Ganhe comissão a cada certificado emitido através da sua indicação.",
+            },
+            {
+              icon: <Clock className="h-5 w-5" />,
+              title: "Agilidade para seu cliente",
+              text: "Emissão rápida por videoconferência, sem que seu cliente precise se deslocar.",
+            },
+            {
+              icon: <Users className="h-5 w-5" />,
+              title: "Atendimento prioritário",
+              text: "Canal exclusivo com resposta rápida — sem enfrentar filas de atendimento comum.",
+            },
+            {
+              icon: <HeartHandshake className="h-5 w-5" />,
+              title: "Relacionamento humano",
+              text: "Consultor dedicado ao seu escritório e acompanhamento de ponta a ponta.",
+            },
+            {
+              icon: <ShieldCheck className="h-5 w-5" />,
+              title: "Segurança ICP-Brasil",
+              text: "Emissões 100% dentro dos padrões oficiais, com validade jurídica garantida.",
+            },
+            {
+              icon: <Handshake className="h-5 w-5" />,
+              title: "Sem burocracia para começar",
+              text: "Cadastro simples e rápido. Em pouco tempo você já está indicando.",
+            },
           ].map((b) => (
-            <div key={b.title} className="rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-1">
+            <div
+              key={b.title}
+              className="rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-1"
+            >
               <div
                 className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl text-primary-foreground"
                 style={{ background: "var(--gradient-brand)" }}
@@ -140,9 +186,21 @@ function ParceriaPage() {
           </h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
-              { n: "01", t: "Cadastro rápido", d: "Fale com nosso time pelo WhatsApp e ative sua conta de parceiro em minutos." },
-              { n: "02", t: "Indique seu cliente", d: "Envie o cliente para emitir com a Diferencial — atendimento exclusivo para você." },
-              { n: "03", t: "Receba sua comissão", d: "A cada emissão concluída, sua comissão é registrada e paga conforme combinado." },
+              {
+                n: "01",
+                t: "Cadastro rápido",
+                d: "Fale com nosso time pelo WhatsApp e ative sua conta de parceiro em minutos.",
+              },
+              {
+                n: "02",
+                t: "Indique seu cliente",
+                d: "Envie o cliente para emitir com a Diferencial — atendimento exclusivo para você.",
+              },
+              {
+                n: "03",
+                t: "Receba sua comissão",
+                d: "A cada emissão concluída, sua comissão é registrada e paga conforme combinado.",
+              },
             ].map((s) => (
               <div key={s.n} className="rounded-2xl border border-border bg-background p-6">
                 <span
@@ -170,8 +228,14 @@ function ParceriaPage() {
               "Departamentos pessoais e RHs",
               "Advogados e assessorias tributárias",
             ].map((t) => (
-              <li key={t} className="flex items-start gap-3 rounded-2xl border border-border bg-background p-4">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "var(--primary)" }} />
+              <li
+                key={t}
+                className="flex items-start gap-3 rounded-2xl border border-border bg-background p-4"
+              >
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0"
+                  style={{ color: "var(--primary)" }}
+                />
                 <span className="text-sm font-semibold">{t}</span>
               </li>
             ))}

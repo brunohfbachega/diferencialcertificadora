@@ -47,7 +47,9 @@ export function Header() {
               key={item.to}
               to={item.to}
               className="rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:bg-secondary hover:text-primary"
-              activeProps={{ className: "rounded-full px-4 py-2 text-sm font-semibold bg-secondary text-primary" }}
+              activeProps={{
+                className: "rounded-full px-4 py-2 text-sm font-semibold bg-secondary text-primary",
+              }}
               activeOptions={{ exact: true }}
             >
               {item.label}
@@ -71,7 +73,10 @@ export function Header() {
             key={item.to}
             to={item.to}
             className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-foreground/80 hover:bg-secondary hover:text-primary"
-            activeProps={{ className: "whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold bg-secondary text-primary" }}
+            activeProps={{
+              className:
+                "whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold bg-secondary text-primary",
+            }}
             activeOptions={{ exact: true }}
           >
             {item.label}
@@ -89,10 +94,18 @@ export function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <img src={logoUrl} alt="Diferencial Certificado Digital" width={40} height={40} className="h-10 w-10 rounded-lg object-contain" />
+              <img
+                src={logoUrl}
+                alt="Diferencial Certificado Digital"
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-lg object-contain"
+              />
               <div className="leading-tight">
                 <p className="text-sm font-bold tracking-tight">DIFERENCIAL</p>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Certificado Digital</p>
+                <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                  Certificado Digital
+                </p>
               </div>
             </div>
             <h3 className="mt-6 text-2xl font-extrabold">Fale Conosco</h3>
@@ -112,31 +125,49 @@ export function Footer() {
 
           <ul className="space-y-4 text-sm">
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground" style={{ background: "var(--gradient-brand)" }}>
+              <span
+                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground"
+                style={{ background: "var(--gradient-brand)" }}
+              >
                 <Mail className="h-4 w-4" />
               </span>
               <div className="min-w-0">
                 <p className="text-xs uppercase tracking-wider text-muted-foreground">E-mail</p>
-                <a href="mailto:contato@diferencialcertificado.com.br" className="break-all font-semibold hover:text-primary">
+                <a
+                  href="mailto:contato@diferencialcertificado.com.br"
+                  className="break-all font-semibold hover:text-primary"
+                >
                   contato@diferencialcertificado.com.br
                 </a>
               </div>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground" style={{ background: "var(--gradient-brand)" }}>
+              <span
+                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground"
+                style={{ background: "var(--gradient-brand)" }}
+              >
                 <Phone className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs uppercase tracking-wider text-muted-foreground">Telefone / WhatsApp</p>
-                <a href="tel:+554741010898" className="font-semibold hover:text-primary">(47) 4101-0898</a>
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                  Telefone / WhatsApp
+                </p>
+                <a href="tel:+554741010898" className="font-semibold hover:text-primary">
+                  (47) 4101-0898
+                </a>
               </div>
             </li>
             <li className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground" style={{ background: "var(--gradient-brand)" }}>
+              <span
+                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-primary-foreground"
+                style={{ background: "var(--gradient-brand)" }}
+              >
                 <MapPin className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs uppercase tracking-wider text-muted-foreground">Localização</p>
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                  Localização
+                </p>
                 <p className="font-semibold">Rod. Rodolfo Jahn, 326 - Sl 4 - Vila Nova</p>
                 <p className="text-sm text-muted-foreground">Joinville - SC, 89237-680</p>
                 <p className="text-xs text-muted-foreground">Atendimento em todo o Brasil</p>
@@ -146,8 +177,12 @@ export function Footer() {
 
           <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Atendimento</p>
-              <p className="mt-2 text-lg font-extrabold leading-tight">Tire suas dúvidas agora mesmo pelo WhatsApp.</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                Atendimento
+              </p>
+              <p className="mt-2 text-lg font-extrabold leading-tight">
+                Tire suas dúvidas agora mesmo pelo WhatsApp.
+              </p>
             </div>
             <a
               href={WHATSAPP}
@@ -162,8 +197,13 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Diferencial Certificado Digital. Todos os direitos reservados.</p>
-          <a href={WHATSAPP} target="_blank" rel="noreferrer" className="hover:text-primary">wa.me/554741010898</a>
+          <p>
+            © {new Date().getFullYear()} Diferencial Certificado Digital. Todos os direitos
+            reservados.
+          </p>
+          <a href={WHATSAPP} target="_blank" rel="noreferrer" className="hover:text-primary">
+            wa.me/554741010898
+          </a>
         </div>
       </div>
     </footer>
@@ -187,7 +227,10 @@ export function FloatingWhatsApp() {
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-screen text-foreground" style={{ background: "var(--gradient-institutional)" }}>
+    <main
+      className="min-h-screen text-foreground"
+      style={{ background: "var(--gradient-institutional)" }}
+    >
       <Header />
       {children}
       <Footer />
