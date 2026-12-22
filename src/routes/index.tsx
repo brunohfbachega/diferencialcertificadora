@@ -95,10 +95,10 @@ export const Route = createFileRoute("/")({
         content:
           "Certificados A1 e A3 com emissão rápida, segura e atendimento humanizado. Programa de parceria para contabilidades com comissão por indicação.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://diferencialcertificadora.lovable.app/" },
     ],
     links: [
-      { rel: "canonical", href: "/" },
+      { rel: "canonical", href: "https://diferencialcertificadora.lovable.app/" },
       { rel: "preload", as: "image", href: heroPhoneUrl, fetchPriority: "high" } as unknown as {
         rel: string;
         href: string;
@@ -1122,6 +1122,15 @@ function Depoimentos() {
 
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const isPausedRef = useRef(false);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPlaying(!mq.matches);
+    const onChange = () => setPlaying(!mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const scrollBy = (dir: 1 | -1) => {
     const el = scrollerRef.current;
@@ -1132,18 +1141,21 @@ function Depoimentos() {
     let next = el.scrollLeft + step * dir;
     if (dir === 1 && el.scrollLeft >= maxScroll - 4) next = 0;
     if (dir === -1 && el.scrollLeft <= 4) next = maxScroll;
-    el.scrollTo({ left: next, behavior: "smooth" });
+    el.scrollTo({
+      left: next,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   };
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) return;
+    if (!playing) return;
     const id = window.setInterval(() => {
       if (!isPausedRef.current) scrollBy(1);
     }, 4500);
     return () => window.clearInterval(id);
-  }, []);
+  }, [playing]);
 
   return (
     <section id="depoimentos" className="py-24">
@@ -1207,7 +1219,10 @@ function Depoimentos() {
             <button
               type="button"
               aria-label="Depoimento anterior"
-              onClick={() => scrollBy(-1)}
+              onClick={() => {
+                setPlaying(false);
+                scrollBy(-1);
+              }}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition hover:bg-muted"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -1215,10 +1230,20 @@ function Depoimentos() {
             <button
               type="button"
               aria-label="Próximo depoimento"
-              onClick={() => scrollBy(1)}
+              onClick={() => {
+                setPlaying(false);
+                scrollBy(1);
+              }}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition hover:bg-muted"
             >
               <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setPlaying((value) => !value)}
+              className="rounded-full border border-border bg-background px-4 py-3 text-sm font-semibold text-foreground transition hover:bg-muted"
+            >
+              {playing ? "Pausar depoimentos" : "Reproduzir depoimentos"}
             </button>
           </div>
         </div>
